@@ -4,12 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8942c34-75ed-4cea-90e0-9567f3b38d9e" name="Changes" comment="feat: group tickets using char n-grams">
-      <change beforePath="$PROJECT_DIR$/ notebooks/preprocessing.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/ notebooks/preprocessing.ipynb" afterDir="false" />
+    <list default="true" id="b8942c34-75ed-4cea-90e0-9567f3b38d9e" name="Changes" comment="feat: réentraînement TF-IDF + SVM">
+      <change beforePath="$PROJECT_DIR$/ notebooks/tfidf_svm.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/ notebooks/tfidf_svm.ipynb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/processed/test.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/processed/test.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/processed/train.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/processed/train.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/processed/validation.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/processed/validation.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -148,7 +145,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797255036045</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="feat: réentraînement TF-IDF + SVM">
+      <option name="closed" value="true" />
+      <created>1797257295917</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1797257295917</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -159,6 +164,7 @@
     <MESSAGE value="feat:Split Data" />
     <MESSAGE value="feat: Application TF_IDF" />
     <MESSAGE value="feat: group tickets using char n-grams" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: group tickets using char n-grams" />
+    <MESSAGE value="feat: réentraînement TF-IDF + SVM" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: réentraînement TF-IDF + SVM" />
   </component>
 </project>
