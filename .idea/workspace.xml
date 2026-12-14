@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8942c34-75ed-4cea-90e0-9567f3b38d9e" name="Changes" comment="feat: PreprocessingData">
-      <change beforePath="$PROJECT_DIR$/ notebooks/preprocessing.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/ notebooks/preprocessing.ipynb" afterDir="false" />
+    <list default="true" id="b8942c34-75ed-4cea-90e0-9567f3b38d9e" name="Changes" comment="feat:Split Data">
+      <change afterPath="$PROJECT_DIR$/ notebooks/tfidf_svm.ipynb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -14,7 +14,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="9" />
+    <option name="cachedIndexableFilesCount" value="12" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -121,7 +121,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795465953313</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="feat:Split Data">
+      <option name="closed" value="true" />
+      <created>1795636314126</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1795636314126</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -129,6 +137,7 @@
     <MESSAGE value="feat: EDA-v1" />
     <MESSAGE value="feat: EDAFinale" />
     <MESSAGE value="feat: PreprocessingData" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: PreprocessingData" />
+    <MESSAGE value="feat:Split Data" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat:Split Data" />
   </component>
 </project>
