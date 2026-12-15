@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PyCharm
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# DistilBERT models
+models/distilbert_checkpoints/
+models/distilbert_classifier/
+
+# Large model files
+*.safetensors
+*.pt
+*.pth
+
+# ChromaDB
+data/processed/chroma_db/
