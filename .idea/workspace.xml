@@ -4,7 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8942c34-75ed-4cea-90e0-9567f3b38d9e" name="Changes" comment="feat: réentraînement TF-IDF + SVM">
+    <list default="true" id="b8942c34-75ed-4cea-90e0-9567f3b38d9e" name="Changes" comment="feat: Charger les models 2">
+      <change afterPath="$PROJECT_DIR$/ notebooks/distilbert.ipynb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ notebooks/rag_pipeline.ipynb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/processed/knowledge_base/access_login_guide.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/processed/knowledge_base/database_guide.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/processed/knowledge_base/email_guide.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/processed/knowledge_base/hardware_guide.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/processed/knowledge_base/network_guide.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/processed/knowledge_base/software_guide.pdf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ notebooks/tfidf_svm.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/ notebooks/tfidf_svm.ipynb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
@@ -14,7 +22,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="12" />
+    <option name="cachedIndexableFilesCount" value="23" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -63,11 +71,12 @@
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/ADMIN/PycharmProjects/SupportMind/data/raw&quot;
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/ADMIN/PycharmProjects/SupportMind/data/processed/knowledge_base&quot;
   }
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\ADMIN\PycharmProjects\SupportMind\data\processed\knowledge_base" />
       <recent name="C:\Users\ADMIN\PycharmProjects\SupportMind\data\raw" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -153,7 +162,31 @@
       <option name="project" value="LOCAL" />
       <updated>1797257295917</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="feat: Charger les models">
+      <option name="closed" value="true" />
+      <created>1797258523717</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1797258523717</updated>
+    </task>
+    <task id="LOCAL-00010" summary="feat: Charger les models 2">
+      <option name="closed" value="true" />
+      <created>1797258545935</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1797258545935</updated>
+    </task>
+    <task id="LOCAL-00011" summary="feat: Charger les models 2">
+      <option name="closed" value="true" />
+      <created>1797258549293</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1797258549293</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -165,6 +198,8 @@
     <MESSAGE value="feat: Application TF_IDF" />
     <MESSAGE value="feat: group tickets using char n-grams" />
     <MESSAGE value="feat: réentraînement TF-IDF + SVM" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: réentraînement TF-IDF + SVM" />
+    <MESSAGE value="feat: Charger les models" />
+    <MESSAGE value="feat: Charger les models 2" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: Charger les models 2" />
   </component>
 </project>
