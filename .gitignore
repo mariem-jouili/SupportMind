@@ -21,3 +21,8 @@ models/distilbert_classifier/
 
 # ChromaDB
 data/processed/chroma_db/
+
+# API keys and secrets
+.env
+.env.*
+!.env.example
