@@ -8,18 +8,50 @@ st.set_page_config(
     layout="centered"
 )
 
-# Titre de l'application
+# En-tête principal
 st.title("🧠 SupportMind V2")
 
-st.subheader("AI-Powered IT Support Assistant")
+st.markdown(
+    "### Intelligent IT Support Assistant"
+)
 
 st.write(
-    "Describe your IT problem and receive "
-    "AI-generated troubleshooting guidance "
-    "based on the IT knowledge base."
+    "Describe your IT issue and receive "
+    "AI-powered troubleshooting recommendations "
+    "grounded in our IT knowledge base."
+)
+
+st.caption(
+    "Automated ticket classification • "
+    "Semantic document retrieval • "
+    "AI-generated resolutions"
 )
 
 st.divider()
+
+# Présentation de l'architecture
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.metric(
+        label="IT Categories",
+        value="6"
+    )
+
+with col2:
+    st.metric(
+        label="Knowledge Articles",
+        value="48"
+    )
+
+with col3:
+    st.metric(
+        label="Retrieval Method",
+        value="RAG"
+    )
+
+st.divider()
+
 
 # Saisie du ticket
 ticket = st.text_area(
@@ -48,34 +80,37 @@ if st.button("Generate Resolution", type="primary"):
 
                     result = response.json()
 
-                    st.success("Analysis completed!")
+                    # Affichage des résultats de l'analyse
+                    st.success("Analysis completed successfully!")
 
                     # Catégorie prédite par SVM
-                    st.subheader("Detected Category")
+                    st.subheader("🏷️ Detected Category")
                     st.info(result["predicted_category"])
 
                     # Résolution générée par Gemini
-                    st.subheader("AI-Generated Resolution")
+                    st.subheader("🤖 AI-Generated Resolution")
                     st.markdown(result["resolution"])
 
+                    st.divider()
+
                     # Articles récupérés par ChromaDB
-                    st.subheader("Retrieved Knowledge Articles")
+                    st.subheader("📚 Retrieved Knowledge Articles")
 
-                    for article in result["retrieved_articles"]:
+                    articles = result.get("retrieved_articles", [])
 
-                        with st.expander(
-                            f"{article['article_id']} - "
-                            f"{article['topic']}"
-                        ):
-                            st.write(
-                                "Category:",
-                                article["category"]
-                            )
-                            st.write(
-                                "Distance:",
-                                article["distance"]
-                            )
+                    for article in articles:
+                        title = f"{article['article_id']} | {article['topic']}"
+
+                        with st.expander(title):
+                            st.write(f"**Category:** {article['category']}")
+                            st.write(f"**Cosine distance:** {article['distance']:.4f}")
+                            st.markdown("**Article content:**")
                             st.text(article["content"])
+
+                    st.caption(
+                        "SupportMind V2 | TF-IDF + SVM | "
+                        "ChromaDB | Gemini"
+                    )
 
                 elif response.status_code == 422:
                     st.error("Invalid ticket description.")
