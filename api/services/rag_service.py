@@ -143,12 +143,21 @@ def retrieve_articles(ticket: str, top_k: int = 3):
     )
 
     # 3. Recherche vectorielle filtrée
-    results = collection.query(
-        query_embeddings=[query_embedding.tolist()],
-        n_results=top_k,
-        where={"category": category},
-        include=["metadatas", "documents", "distances"]
-    )
+
+    # Recherche ChromaDB avec gestion des erreurs
+    try:
+        results = collection.query(
+            query_embeddings=[query_embedding.tolist()],
+            n_results=top_k,
+            where={"category": category},
+            include=["metadatas", "documents", "distances"]
+        )
+
+    except Exception as e:
+        raise RuntimeError(
+            "Knowledge base retrieval is temporarily unavailable."
+        ) from e
+
 
     # 4. Construire la liste des articles
     articles = []

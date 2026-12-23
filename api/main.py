@@ -60,14 +60,21 @@ def classify(request: TicketRequest):
         "predicted_category": category
     }
 
+
 @app.post("/retrieve")
 def retrieve(request: TicketRequest):
 
-    # Classification + recherche documentaire
-    category, articles = retrieve_articles(
-        request.ticket,
-        top_k=3
-    )
+    try:
+        category, articles = retrieve_articles(
+            request.ticket,
+            top_k=3
+        )
+
+    except RuntimeError:
+        raise HTTPException(
+            status_code=503,
+            detail="Knowledge base retrieval is temporarily unavailable."
+        )
 
     return {
         "ticket": request.ticket,
