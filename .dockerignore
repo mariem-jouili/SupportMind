@@ -1,0 +1,16 @@
+
+.venv/
+venv/
+.git/
+.idea/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+notebooks/
+tests/
+.env
+models/distilbert_checkpoints/
+models/distilbert_classifier/
+*.safetensors
+*.pt
+*.pth

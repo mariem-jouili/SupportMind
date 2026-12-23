@@ -1,19 +1,35 @@
 
+import os
 import streamlit as st
 import requests
-# Configuration de la page
+
+
+# ============================================================
+# 1. CONFIGURATION
+# ============================================================
+
+# Adresse de FastAPI :
+# En local : http://127.0.0.1:8000
+# Dans Docker : http://backend:8000
+API_URL = os.getenv(
+    "API_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/")
+
 st.set_page_config(
     page_title="SupportMind V2",
     page_icon="🧠",
     layout="centered"
 )
 
-# En-tête principal
+
+# ============================================================
+# 2. EN-TÊTE PRINCIPAL
+# ============================================================
+
 st.title("🧠 SupportMind V2")
 
-st.markdown(
-    "### Intelligent IT Support Assistant"
-)
+st.markdown("### Intelligent IT Support Assistant")
 
 st.write(
     "Describe your IT issue and receive "
@@ -29,7 +45,11 @@ st.caption(
 
 st.divider()
 
-# Présentation de l'architecture
+
+# ============================================================
+# 3. PRÉSENTATION DE L'ARCHITECTURE
+# ============================================================
+
 col1, col2, col3 = st.columns(3)
 
 with col1:
@@ -53,13 +73,21 @@ with col3:
 st.divider()
 
 
-# Saisie du ticket
+# ============================================================
+# 4. SAISIE DU TICKET
+# ============================================================
+
 ticket = st.text_area(
     "Describe your IT problem",
     placeholder="Example: My VPN keeps disconnecting...",
-    height=150
+    height=150,
+    max_chars=2000
 )
 
+
+# ============================================================
+# 5. ANALYSE DU TICKET ET GÉNÉRATION RAG
+# ============================================================
 
 if st.button("Generate Resolution", type="primary"):
 
@@ -70,8 +98,9 @@ if st.button("Generate Resolution", type="primary"):
         with st.spinner("Analyzing your IT problem..."):
 
             try:
+                # Appel du backend FastAPI
                 response = requests.post(
-                    "http://127.0.0.1:8000/resolve",
+                    f"{API_URL}/resolve",
                     json={"ticket": ticket.strip()},
                     timeout=120
                 )
@@ -80,7 +109,6 @@ if st.button("Generate Resolution", type="primary"):
 
                     result = response.json()
 
-                    # Affichage des résultats de l'analyse
                     st.success("Analysis completed successfully!")
 
                     # Catégorie prédite par SVM
@@ -98,12 +126,23 @@ if st.button("Generate Resolution", type="primary"):
 
                     articles = result.get("retrieved_articles", [])
 
+                    if not articles:
+                        st.info("No knowledge articles were retrieved.")
+
                     for article in articles:
-                        title = f"{article['article_id']} | {article['topic']}"
+                        title = (
+                            f"{article['article_id']} | "
+                            f"{article['topic']}"
+                        )
 
                         with st.expander(title):
-                            st.write(f"**Category:** {article['category']}")
-                            st.write(f"**Cosine distance:** {article['distance']:.4f}")
+                            st.write(
+                                f"**Category:** {article['category']}"
+                            )
+                            st.write(
+                                f"**Cosine distance:** "
+                                f"{article['distance']:.4f}"
+                            )
                             st.markdown("**Article content:**")
                             st.text(article["content"])
 
@@ -135,6 +174,11 @@ if st.button("Generate Resolution", type="primary"):
                 st.error(
                     "Cannot connect to FastAPI. "
                     "Please check that the backend is running."
+                )
+
+            except requests.exceptions.RequestException:
+                st.error(
+                    "An unexpected network error occurred."
                 )
 
             except (ValueError, KeyError, TypeError):
